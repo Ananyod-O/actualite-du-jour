@@ -11,7 +11,7 @@ LEVELS = ["A1", "A2", "B1", "B2", "C1"]
 TOPICS = ["À la une", "France", "Monde", "Économie", "Sport", "Culture",
           "Sciences et technologie"]
 
-st.set_page_config(page_title="actualitédujour", page_icon="📰", layout="wide")
+st.set_page_config(page_title="Actualité du Jour", page_icon="📰", layout="wide")
 
 
 # ---------- 1) สถานะ ----------
@@ -102,7 +102,7 @@ init_state()
 
 # ---------- 2) Sidebar ----------
 with st.sidebar:
-    st.title("📰 actualitédujour")
+    st.title("📰 Actualité du Jour !")
     st.caption("ฝึกภาษาฝรั่งเศสด้วยข่าวประจำวัน")
     level = st.select_slider("ระดับภาษา (CEFR)", options=LEVELS, value="B1")
     topic = st.selectbox("หมวดข่าว", TOPICS)
@@ -112,6 +112,7 @@ with st.sidebar:
     total = int(log_df["คะแนน"].sum()) if not log_df.empty else 0
     st.metric("คะแนนสะสมในเซสชัน", total)
     st.metric("คำที่ยังพลาด", len(st.session_state.missed))
+    st.caption("สร้างโดย อนันต์ยศ ห่อทอง รหัสนิสิต 6940258522")
 
 # ---------- 3) ให้ AI ค้นข่าวและเขียนบทความ ----------
 if new_clicked or st.session_state.article is None:
